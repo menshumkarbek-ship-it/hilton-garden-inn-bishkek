@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 40 40" width="40" height="40">
+  <rect width="40" height="40" fill="#a51f35"/>
+  <defs>
+    <g id="leaf" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.5 4.5C13.5 4 19 8.500 18.700 18.700C8.500 19 4 13.500 4.500 4.500Z"/>
+      <path d="M18.500 18.500L11.500 11.500"/>
+    </g>
+  </defs>
+  <use xlink:href="#leaf"/>
+  <use xlink:href="#leaf" transform="rotate(90 20 20)"/>
+  <use xlink:href="#leaf" transform="rotate(180 20 20)"/>
+  <use xlink:href="#leaf" transform="rotate(270 20 20)"/>
+</svg>
