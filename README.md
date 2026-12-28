@@ -12,6 +12,7 @@ No Node.js, build tools, database, backend, or installation is required.
 - `index.html` — page structure and content
 - `styles.css` — responsive styling
 - `script.js` — mobile navigation, date validation, and booking handoff
+- `i18n.js` - Russian translation and the EN/RU switch (add `?lang=ru` to a link to open Russian)
 - `assets/` — supplied hotel exterior photographs and the logo mark (a hand-drawn approximation; replace with the approved brand file)
 
 ## Booking
