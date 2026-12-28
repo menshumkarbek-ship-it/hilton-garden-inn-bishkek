@@ -354,3 +354,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #e8a9b3;outline-offset:3p
   .booking-form{grid-template-columns:1fr}
   .booking-form label{border-right:0!important;border-bottom:1px solid var(--line)!important}
 }
+
+/* ---- Main photo: true colours, neutral shadow only where text sits ---- */
+.hero{background:#2b2b2b}
+.hero-image{filter:none}
+.hero-shade{background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 150px),linear-gradient(90deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.45) 35%,transparent 66%)}
+.hero .eyebrow.light{color:#fff}
+.booking-form{box-shadow:0 6px 18px rgba(0,0,0,.18)}
+@media(max-width:760px){
+  .site-header:not(.scrolled){background:rgba(0,0,0,.45)}
+  .hero-shade{background:rgba(0,0,0,.5)}
+}
