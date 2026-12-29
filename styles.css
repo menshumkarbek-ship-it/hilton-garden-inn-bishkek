@@ -493,3 +493,13 @@ a:focus-visible,button:focus-visible{outline-color:#7cc4e6}
 
 /* The restaurant menu page keeps the look of the printed menu. */
 .menu-page{--red:#a51f35;--red2:#c3293e;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans","Golos Text",Arial,sans-serif}
+
+/* ---- Logo rule: the mark appears only with "Hilton Garden Inn"; the full hotel name appears without the mark ---- */
+.brand{min-width:0}
+.site-footer{grid-template-columns:1fr 1fr}
+@media(min-width:1001px){
+  .feature-strip{grid-template-columns:repeat(4,1fr)}
+  .feature-strip a:nth-child(n){border-right:1px solid var(--line)}
+  .feature-strip a:last-child{border-right:0}
+}
+@media(max-width:760px){.site-footer{grid-template-columns:1fr}}
