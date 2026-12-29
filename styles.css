@@ -448,3 +448,48 @@ html[lang=en] .ru,html[lang=ru] .en{display:none}
 }
 @media(max-width:480px){.dish{grid-template-columns:minmax(90px,128px) minmax(0,1fr)}.dish h3,.dish .ky{overflow-wrap:break-word}}
 @media(max-width:345px){.comfort-list,.feature-strip{grid-template-columns:1fr}}
+
+/* ==== Hilton-like style: thin headings, slab text, blue and light blue ====
+   Free fonts close to the ones on hilton.com, with Russian and Kyrgyz letters. */
+:root{--navy:#3f4246;--red:#1a74a8;--red2:#155f8b;--ink:#3f4246;--muted:#54565a;--cream:#e3f6fb;--line:#c9dde4;--serif:"Mulish",Arial,sans-serif;--sans:"Bitter",Georgia,serif;--logo:"Playfair Display",Georgia,serif}
+.brand-copy strong{font-family:var(--logo)}
+.brand-copy small{font-family:"DM Sans",Arial,sans-serif}
+.intro-heading h2,.photo-story h2,.section-heading h2,.dining-copy h2,.meetings-copy h2,.location-copy h2,.comfort-copy h2,.closing-cta h2{font-weight:300;letter-spacing:-.3px;line-height:1.2}
+.hero h1{font-weight:400;letter-spacing:-.8px}
+.photo-card h3,.amenity h3,.menu-card strong,.capacity caption{font-weight:400}
+.meeting-stats strong,.rooms-note strong{font-weight:300}
+.hero h1 em,h2 em,h3 em{font-style:normal;font-weight:inherit}
+.main-nav a,.lang-switch button,.button,.text-link{font-weight:600}
+.eyebrow{font-family:var(--serif)}
+.text-link{border-bottom-color:currentColor}
+a:focus-visible,button:focus-visible{outline-color:#7cc4e6}
+
+.site-header.scrolled{background:#fff;color:var(--ink);box-shadow:0 2px 14px rgba(0,0,0,.14)}
+.menu-toggle{color:inherit}
+.menu-toggle span{background:currentColor}
+@media(max-width:1100px){
+  .main-nav{background:#fff;color:var(--ink);box-shadow:0 12px 20px rgba(0,0,0,.14)}
+  .main-nav a{border-bottom-color:var(--line)}
+}
+
+.comfort-list,.comfort-section .comfort-list{border-color:#b5d5e0}
+.comfort-list .icon,.feature-strip .icon,.amenity .icon{color:var(--red)}
+.feature-strip{background:#fff;border-bottom:1px solid var(--line)}
+.feature-strip a:nth-child(1),.feature-strip a:nth-child(4){border-right-color:var(--line)}
+.lead{color:var(--ink)}
+.amenities-section{background:var(--cream);color:var(--ink)}
+.light-heading h2,.amenities-section .eyebrow.light{color:inherit}
+.amenities-section .eyebrow.light{color:var(--red)}
+.section-aside,.amenity p,.amenity-photos figcaption,.amenities-footnote{color:var(--muted)}
+.amenity-grid,.amenity,.amenity:nth-child(3),.amenity:nth-child(4){border-color:#b5d5e0}
+.menu-card{background:var(--cream)}
+.capacity th,.capacity td{border-bottom-color:#b5d5e0}
+.capacity thead th,.capacity thead td{border-bottom-color:var(--red)}
+.closing-cta{background:var(--red)}
+.closing-cta .eyebrow.light{color:#fff}
+.button-light{color:var(--red)}
+.site-footer{background:#3f4246}
+.footer-contact,.footer-meta small{color:#dcdfe2}
+
+/* The restaurant menu page keeps the look of the printed menu. */
+.menu-page{--red:#a51f35;--red2:#c3293e;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans","Golos Text",Arial,sans-serif}
