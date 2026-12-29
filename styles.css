@@ -424,3 +424,27 @@ html[lang=en] .ru,html[lang=ru] .en{display:none}
   .capacity{font-size:14px;line-height:1.35}
   .capacity th,.capacity td{padding:11px 5px}
 }
+
+/* ---- Phone first screen: hotel sign clear on top, text below it ---- */
+@media(max-width:760px){
+  .site-header:not(.scrolled){background:linear-gradient(rgba(0,0,0,.6),transparent);border-bottom:0}
+  .hero{min-height:min(720px,100vh);min-height:min(720px,100svh);align-items:flex-end;padding:0 7% 44px}
+  .hero-image{object-position:51% center}
+  .hero-shade{background:linear-gradient(0deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.7) 34%,transparent 62%)}
+  .hero .eyebrow{margin-bottom:10px}
+  .hero h1{font-size:clamp(29px,9.4vw,54px);letter-spacing:-.8px;margin-bottom:12px}
+  .hero-lede{font-size:16px;margin:0}
+  .scroll-cue{display:none}
+}
+
+/* ---- Long Russian words on tablets and very small phones ---- */
+@media(max-width:1000px){
+  .comfort-list{grid-template-columns:1fr 1fr}
+  .comfort-list li{white-space:normal;line-height:1.3}
+  .feature-strip{grid-template-columns:1fr 1fr;gap:22px 8px;padding:28px 6%}
+  .feature-strip img{display:none}
+  .feature-strip a{justify-content:flex-start;border:0!important}
+  .feature-strip a span{max-width:none}
+}
+@media(max-width:480px){.dish{grid-template-columns:minmax(90px,128px) minmax(0,1fr)}.dish h3,.dish .ky{overflow-wrap:break-word}}
+@media(max-width:345px){.comfort-list,.feature-strip{grid-template-columns:1fr}}
