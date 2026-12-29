@@ -10,20 +10,14 @@ const TRANSLATIONS = {
     'Amenities': 'Удобства',
     'Location': 'Адрес',
     'Explore': 'Окрестности',
-    'Book a room': 'Забронировать',
+    'Restaurant menu': 'Меню ресторана',
+    'View the menu': 'Открыть меню',
+    'Our menu': 'Наше меню',
+    'Scan the code with your phone to see every dish with photos and prices.': 'Наведите камеру телефона на код, чтобы увидеть все блюда с фото и ценами.',
+    'Back to the hotel website': 'На сайт отеля',
+    'som': 'сом',
     'WELCOME TO': 'ДОБРО ПОЖАЛОВАТЬ В',
     'A perfect stay in the heart of Bishkek, with breathtaking mountain views.': 'Идеальный отдых в самом сердце Бишкека с захватывающим видом на горы.',
-    'Check in': 'Заезд',
-    'Check out': 'Выезд',
-    'Guests': 'Гости',
-    '1 adult': '1 взрослый',
-    '2 adults': '2 взрослых',
-    '3 adults': '3 взрослых',
-    '4 adults': '4 взрослых',
-    'Check availability': 'Проверить наличие',
-    'Reservations are completed securely on Hilton.com.': 'Бронирование безопасно оформляется на сайте Hilton.com.',
-    'Please choose a valid check-in and check-out date.': 'Пожалуйста, выберите правильные даты заезда и выезда.',
-    'Hilton.com has opened in a new tab. Please check your dates there before you book.': 'Сайт Hilton.com открыт в новой вкладке. Проверьте даты перед бронированием.',
     'Scroll to explore': 'Листайте вниз',
     'STAY IN COMFORT': 'КОМФОРТНОЕ ПРОЖИВАНИЕ',
     'Modern Rooms': 'Современные номера',
@@ -62,7 +56,7 @@ const TRANSLATIONS = {
     'A spacious king room with an accessible bathroom.': 'Просторный номер с ванной комнатой для гостей с ограниченными возможностями.',
     'Connecting Rooms': 'Смежные номера',
     'Two rooms joined by an inner door, for families and groups.': 'Два номера с внутренней дверью для семей и компаний.',
-    'guest rooms in total. See room details, rates and availability on Hilton’s reservation website.': 'номеров в отеле. Подробности, цены и наличие смотрите на сайте бронирования Hilton.',
+    'guest rooms in total': 'номеров в отеле',
     'THE LITTLE EXTRAS': 'ПРИЯТНЫЕ МЕЛОЧИ',
     'Made for a smoother stay.': 'Всё для удобства гостей.',
     'The essentials, thoughtfully covered.': 'Мы позаботились о главном.',
@@ -79,15 +73,21 @@ const TRANSLATIONS = {
     'A good meal': 'Вкусная еда',
     'brings us together.': 'объединяет нас.',
     'Discover Together&Co, the hotel’s on-site restaurant, serving local and international cuisine in a welcoming setting for meals, business lunches and networking dinners.': 'Together&Co — ресторан отеля с местной и международной кухней. Уютное место для обедов, бизнес-ланчей и деловых ужинов.',
-    'Dining information': 'О ресторане',
     'MEETINGS & EVENTS': 'ВСТРЕЧИ И МЕРОПРИЯТИЯ',
     'Bring people': 'Собирайтесь',
     'together.': 'вместе.',
-    'Host your next gathering at the hotel. The property lists two meeting rooms and 202 square metres of total event space.': 'Проведите следующую встречу в отеле: два зала и 202 квадратных метра для мероприятий.',
-    'MEETING ROOMS': 'ЗАЛА',
+    'Two conference halls for meetings, training, presentations and celebrations. Book one hall, or open the dividing wall and use both as one space.': 'Два конференц-зала для встреч, тренингов, презентаций и торжеств. Можно выбрать один зал или открыть перегородку и объединить оба.',
+    'CONFERENCE HALLS': 'КОНФЕРЕНЦ-ЗАЛА',
+    'Conference halls': 'Конференц-залы',
+    'Email us about an event': 'Написать о мероприятии',
+    'Conference Hall 1': 'Конференц-зал 1',
+    'Shown with theatre-style seating for talks and presentations.': 'На фото: рассадка «театр» для выступлений и презентаций.',
+    'Conference Hall 2': 'Конференц-зал 2',
+    'A hall with natural light from windows along one side.': 'Зал с естественным светом: окна вдоль одной стороны.',
+    'Both halls together': 'Два зала вместе',
+    'The dividing wall opens to create one large space for bigger events.': 'Перегородка открывается, и получается одно большое пространство для крупных мероприятий.',
     'm²': 'м²',
     'TOTAL EVENT SPACE': 'ОБЩАЯ ПЛОЩАДЬ',
-    'Enquire about events': 'Узнать о мероприятиях',
     'FIND YOUR WAY': 'КАК НАС НАЙТИ',
     'Well placed': 'Удобно расположен',
     'in Bishkek.': 'в Бишкеке.',
@@ -109,7 +109,7 @@ const TRANSLATIONS = {
     'YOUR BISHKEK STAY STARTS HERE': 'ВАШ ОТДЫХ В БИШКЕКЕ НАЧИНАЕТСЯ ЗДЕСЬ',
     'We look forward': 'Мы будем рады',
     'to welcoming you.': 'видеть вас.',
-    'Book your stay': 'Забронировать',
+    'Call the hotel': 'Позвонить в отель',
     'Back to top ↑': 'Наверх ↑',
     'Independent concept website · Subject to brand approval': 'Независимый концепт сайта · Требует одобрения бренда'
   }
@@ -135,18 +135,14 @@ const setLanguage = lang => {
     button.setAttribute('aria-pressed', String(button.dataset.lang === currentLang)));
 };
 
-// Change an element's message; pass the English text and it follows the chosen language.
-const setText = (element, english) => {
-  const item = textItems.find(entry => element.contains(entry.node));
-  item.core = english;
-  item.node.data = translate(english);
-};
-
 const savedLang = () => { try { return localStorage.getItem('lang'); } catch { return null; } };
 document.querySelectorAll('.lang-switch button').forEach(button => button.addEventListener('click', () => {
   setLanguage(button.dataset.lang);
   try { localStorage.setItem('lang', currentLang); } catch { /* private browsing */ }
 }));
 
+// The menu page (opened from the QR code) starts in Russian on Russian and Kyrgyz phones.
+const phoneLang = () => 'autoLang' in document.documentElement.dataset && /^(ru|ky)/.test(navigator.language) ? 'ru' : 'en';
+
 // A link ending in ?lang=ru opens the Russian version directly.
-setLanguage(new URLSearchParams(location.search).get('lang') || savedLang() || 'en');
+setLanguage(new URLSearchParams(location.search).get('lang') || savedLang() || phoneLang());
